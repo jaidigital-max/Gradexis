@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resources – Gradexis</title>
+<meta name="description" content="Formulas, grading system notes and answers to common GPA and CGPA questions.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="logo" href="index.html" aria-label="Gradexis home">
+<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0A1F44"/><path d="M20 8 6 15l14 7 14-7z" fill="#1E6BFF"/><path d="M12 20v6c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5v-6l-8 4z" fill="#fff"/><path d="M34 15v9" stroke="#1E6BFF" stroke-width="2" stroke-linecap="round"/></svg>
+Gradexis</a>
+<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav class="links" id="links" aria-label="Main">
+<a href="index.html">Home</a><a href="gpa.html">Calculators</a><a href="features.html">Features</a><a href="resources.html" aria-current="page">Resources</a><a href="about.html">About</a>
+<button class="theme" id="theme" aria-label="Toggle dark mode">◐</button>
+<a href="index.html#signin">Sign In</a><a class="btn btn-p btn-sm" href="gpa.html">Get Started</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="page"><div class="wrap">
+<h1>Resources</h1>
+<p class="lead">How the calculations work, how grading scales are handled, and answers to common questions.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>How the calculations work</h2>
+<div class="grid g2"><div class="card"><h3>Quality points</h3><div class="formula">Credit units × grade point</div><p style="margin-top:10px">Each course contributes its credits multiplied by the point value of its grade.</p></div><div class="card"><h3>Semester GPA</h3><div class="formula">Total quality points ÷ total credit units</div><p style="margin-top:10px">Courses with more credits count for more.</p></div><div class="card"><h3>CGPA</h3><div class="formula">Quality points across all semesters ÷ total completed credit units</div><p style="margin-top:10px">Never an average of semester GPAs, so heavier semesters weigh more.</p></div><div class="card"><h3>Required GPA (What-If)</h3><div class="formula">(target × (completed + remaining) − current CGPA × completed) ÷ remaining</div><p style="margin-top:10px">Used in the What-If calculator, coming soon. A target is achievable only if the result is no higher than your scale's top grade point.</p></div></div></div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Supported grading systems</h2>
+<p class="lead">Start with a common scale or define your own. Gradexis does not assume any university's policy: you confirm the values your institution publishes.</p>
+<div class="chips"><span class="chip">4.0 scale</span><span class="chip">5.0 scale</span><span class="chip">Custom letter grades</span><span class="chip">Custom classifications</span><span class="chip">Repeat and withdrawal rules</span></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Frequently asked questions</h2>
+<details><summary>How is GPA calculated?</summary><p>GPA is total quality points divided by total credit units. Quality points are credit units multiplied by the grade point.</p></details>
+<details><summary>How is CGPA different from averaging my GPAs?</summary><p>Semesters with more credits count for more. Gradexis adds quality points and credits across all semesters before dividing.</p></details>
+<details><summary>Does my university use the same scale as others?</summary><p>Not always. You can select or customise your scale so results match your institution's published policy.</p></details>
+<details><summary>Can I access my records on another device?</summary><p>Cloud sync arrives with accounts in a later release.</p></details>
+</div></section>
+</main>
+
+<footer id="signin"><div class="wrap">
+<div class="fg">
+<div><div class="logo" style="font-size:1.15rem;margin-bottom:8px;color:var(--text)">Gradexis</div><p>Your Academic Success, Our Priority.</p></div>
+<div><h4>Product</h4><ul><li><a href="gpa.html">Calculators</a></li><li><a href="features.html">How it works</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="resources.html">Grading systems</a></li><li><a href="about.html">FAQ</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="index.html#signin">Sign in</a></li></ul></div>
+</div>
+<p class="copy">© 2026 Gradexis. All rights reserved.</p>
+</div></footer>
+
+<script src="nav.js"></script>
+</body>
+</html>

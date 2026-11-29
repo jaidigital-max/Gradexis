@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GPA Calculator – Gradexis</title>
+<meta name="description" content="Calculate your semester GPA with a clear quality-point breakdown on any configurable grading scale.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="logo" href="index.html" aria-label="Gradexis home">
+<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0A1F44"/><path d="M20 8 6 15l14 7 14-7z" fill="#1E6BFF"/><path d="M12 20v6c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5v-6l-8 4z" fill="#fff"/><path d="M34 15v9" stroke="#1E6BFF" stroke-width="2" stroke-linecap="round"/></svg>
+Gradexis</a>
+<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav class="links" id="links" aria-label="Main">
+<a href="index.html">Home</a><a href="gpa.html" aria-current="page">Calculators</a><a href="index.html#features">Features</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a>
+<button class="theme" id="theme" aria-label="Toggle dark mode">◐</button>
+<a href="index.html#signin">Sign In</a><a class="btn btn-p btn-sm" href="gpa.html">Get Started</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="alt page"><div class="wrap">
+<h1>GPA Calculator</h1>
+<p class="lead">Weighted GPA = total quality points ÷ total credit units. Pick a scale, adjust it to match your institution, then add your courses.</p>
+<nav class="tabs" aria-label="Calculators"><a href="gpa.html" aria-current="page">GPA</a><a href="cgpa.html">CGPA</a></nav>
+<div class="card calc">
+<label class="fl">Grading scale<select id="preset"><option value="4.0">Common 4.0 scale</option><option value="5.0">Common 5.0 scale</option><option value="custom">Custom</option></select></label>
+<details id="scaleBox"><summary>Edit grade letters and points</summary>
+<p class="note">These are generic starting points, not any university's policy. Check your institution's published scale and adjust.</p>
+<div id="scaleRows"></div><p class="err" id="scaleErr" role="alert"></p>
+<button class="btn btn-s btn-sm" id="addGrade" type="button">Add grade</button></details>
+<div id="courses"></div>
+<div class="cta"><button class="btn btn-s btn-sm" id="addCourse" type="button">+ Add course</button><button class="btn btn-p" id="calcBtn" type="button">Calculate GPA</button><button class="btn btn-s btn-sm" id="resetBtn" type="button">Reset</button></div>
+</div>
+<div class="card" id="result" aria-live="polite" style="margin-top:20px"></div>
+</div></section>
+</main>
+
+<footer id="signin"><div class="wrap">
+<div class="fg">
+<div><div class="logo" style="font-size:1.15rem;margin-bottom:8px;color:var(--text)">Gradexis</div><p>Your Academic Success, Our Priority.</p></div>
+<div><h4>Product</h4><ul><li><a href="gpa.html">Calculators</a></li><li><a href="index.html#features">How it works</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="index.html#resources">Grading systems</a></li><li><a href="index.html#about">FAQ</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="index.html#about">About</a></li><li><a href="index.html#signin">Sign in</a></li></ul></div>
+</div>
+<p class="copy">© 2026 Gradexis. All rights reserved.</p>
+</div></footer>
+
+<script src="engine.js"></script>
+<script src="scale.js"></script>
+<script src="calculator.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

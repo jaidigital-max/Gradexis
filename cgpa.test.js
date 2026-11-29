@@ -1,0 +1,14 @@
+const assert=require("assert"),E=require("../engine.js");
+const s4={A:4,B:3,C:2,D:1,F:0};
+const c=(credits,grade)=>({code:"X",title:"",credits:String(credits),grade});
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+" != "+b);
+let n=0;const t=(name,fn)=>{fn();n++;console.log("ok -",name)};
+t("CGPA is weighted, not an average of GPAs",()=>{const r=E.cgpa([{name:"S1",courses:[c(3,"A")]},{name:"S2",courses:[c(9,"C")]}],s4);assert.ok(r.ok);close(r.cgpa,2.5);assert.equal(r.totalCredits,12)});
+t("running cumulative values",()=>{const r=E.cgpa([{name:"1",courses:[c(3,"A")]},{name:"2",courses:[c(3,"B"),c(3,"B")]},{name:"3",courses:[c(4,"F")]}],s4);close(r.semesters[0].cgpa,4);close(r.semesters[1].cgpa,(12+18)/9);close(r.semesters[2].cgpa,30/13);assert.equal(r.semesters[2].cumCredits,13)});
+t("best semester",()=>{const r=E.cgpa([{name:"1",courses:[c(3,"C")]},{name:"2",courses:[c(3,"A")]},{name:"3",courses:[c(3,"B")]}],s4);assert.equal(r.bestIndex,1)});
+t("one semester equals its GPA",()=>{const r=E.cgpa([{name:"1",courses:[c(3,"A"),c(2,"D")]}],s4);close(r.cgpa,r.semesters[0].gpa)});
+t("empty semester reported with its index",()=>{const r=E.cgpa([{name:"1",courses:[c(3,"A")]},{name:"2",courses:[{code:"",title:"",credits:"",grade:""}]}],s4);assert.ok(!r.ok);assert.equal(r.errors[0].semester,1)});
+t("invalid course reported with semester and row",()=>{const r=E.cgpa([{name:"1",courses:[c(3,"A"),c(0,"A")]}],s4);assert.ok(!r.ok);assert.deepEqual([r.errors[0].semester,r.errors[0].index],[0,1])});
+t("no semesters",()=>assert.ok(!E.cgpa([],s4).ok));
+t("decimal credits across semesters",()=>close(E.cgpa([{name:"1",courses:[c(1.5,"A")]},{name:"2",courses:[c(2.5,"B")]}],s4).cgpa,(6+7.5)/4));
+console.log(n+" cgpa tests passed");

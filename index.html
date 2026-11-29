@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gradexis – Calculate Your GPA &amp; CGPA</title>
+<meta name="description" content="Gradexis helps university students calculate GPA and CGPA, plan targets and track progress on any grading scale.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="logo" href="index.html" aria-label="Gradexis home">
+<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0A1F44"/><path d="M20 8 6 15l14 7 14-7z" fill="#1E6BFF"/><path d="M12 20v6c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5v-6l-8 4z" fill="#fff"/><path d="M34 15v9" stroke="#1E6BFF" stroke-width="2" stroke-linecap="round"/></svg>
+Gradexis</a>
+<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav class="links" id="links" aria-label="Main">
+<a href="index.html" aria-current="page">Home</a><a href="gpa.html">Calculators</a><a href="features.html">Features</a><a href="resources.html">Resources</a><a href="about.html">About</a>
+<button class="theme" id="theme" aria-label="Toggle dark mode">◐</button>
+<a href="index.html#signin">Sign In</a><a class="btn btn-p btn-sm" href="gpa.html">Get Started</a>
+</nav>
+</div>
+</header>
+
+<main id="home">
+<section class="hero">
+<div class="wrap">
+<div>
+<h1>Calculate Your GPA &amp; CGPA with Ease!</h1>
+<p class="lead">Take control of your academic journey. Calculate your grades, monitor your progress and discover what it takes to achieve your academic goals.</p>
+<div class="cta"><a class="btn btn-p" href="gpa.html">Start Calculating</a><a class="btn btn-s" href="features.html">Explore Features</a></div>
+<p class="tag">Your Academic Success, Our Priority.</p>
+</div>
+<div class="panel" aria-label="Live GPA preview">
+<svg viewBox="0 0 400 170" role="img" aria-label="Stack of books with a graduation cap beside a rising GPA trend chart">
+<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E6BFF" stop-opacity=".35"/><stop offset="1" stop-color="#1E6BFF" stop-opacity="0"/></linearGradient></defs>
+<rect width="400" height="170" rx="12" fill="var(--tint)"/>
+<ellipse cx="95" cy="152" rx="82" ry="6" fill="#000" opacity=".22"/>
+<g>
+<rect x="25" y="126" width="140" height="26" rx="3" fill="#1E6BFF"/><rect x="35" y="131" width="127" height="16" rx="1.5" fill="#F3F7FF"/><path d="M42 136h116M42 141h116" stroke="#C9D8F2" stroke-width="1"/><rect x="25" y="126" width="12" height="26" rx="3" fill="#1552C7"/><path d="M30 126v26" stroke="#fff" stroke-opacity=".45"/>
+<rect x="36" y="102" width="122" height="24" rx="3" fill="#3A5FA8"/><rect x="46" y="107" width="109" height="14" rx="1.5" fill="#F3F7FF"/><path d="M52 112h98M52 116h98" stroke="#C9D8F2" stroke-width="1"/><rect x="36" y="102" width="12" height="24" rx="3" fill="#2A4A80"/><path d="M41 102v24" stroke="#fff" stroke-opacity=".45"/>
+<rect x="30" y="80" width="130" height="22" rx="3" fill="#8DB8FF"/><rect x="40" y="85" width="117" height="12" rx="1.5" fill="#F3F7FF"/><path d="M46 89h105M46 93h105" stroke="#C9D8F2" stroke-width="1"/><rect x="30" y="80" width="12" height="22" rx="3" fill="#5F95F0"/><path d="M35 80v22" stroke="#fff" stroke-opacity=".6"/>
+</g>
+<path d="M72 62v12c0 5 10 8 23 8s23-3 23-8V62z" fill="#13306B" stroke="#7FB0FF" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M40 56l55 18 55-18v4L95 78 40 60z" fill="#0F2A5C"/>
+<path d="M95 38l55 18-55 18-55-18z" fill="#1B3F86" stroke="#7FB0FF" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M95 38l55 18-55 6z" fill="#fff" opacity=".08"/>
+<path d="M95 56l45 4v17" fill="none" stroke="#F5B942" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="95" cy="56" r="3" fill="#F5B942"/><rect x="136.5" y="75" width="7" height="11" rx="2.5" fill="#F5B942"/>
+<text x="205" y="26" font-size="10" font-weight="600" fill="var(--muted)" font-family="system-ui,sans-serif">GPA trend</text>
+<g stroke="var(--line)" stroke-width="1"><path d="M205 50H385M205 80H385M205 110H385"/><path d="M205 140H385" stroke-width="1.5"/></g>
+<path d="M215 112L255 98L295 104L335 72L375 50V140H215z" fill="url(#ga)"/>
+<polyline points="215,112 255,98 295,104 335,72 375,50" fill="none" stroke="#1E6BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#1E6BFF" stroke-width="2.5"><circle cx="215" cy="112" r="4.5"/><circle cx="255" cy="98" r="4.5"/><circle cx="295" cy="104" r="4.5"/><circle cx="335" cy="72" r="4.5"/></g>
+<circle cx="375" cy="50" r="11" fill="#1E6BFF" opacity=".2"/><circle cx="375" cy="50" r="5.5" fill="#fff" stroke="#1E6BFF" stroke-width="3"/>
+<rect x="340" y="22" width="44" height="20" rx="6" fill="#1E6BFF"/><text x="362" y="36" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">4.00</text>
+<g font-size="10" fill="var(--muted)" text-anchor="middle" font-family="system-ui,sans-serif"><text x="215" y="156">S1</text><text x="255" y="156">S2</text><text x="295" y="156">S3</text><text x="335" y="156">S4</text><text x="375" y="156">S5</text></g>
+</svg>
+<div id="demo"></div>
+<div class="out"><span>Semester GPA (5.0 scale)</span><strong id="demoGpa">0.00</strong></div>
+</div>
+</div>
+</section>
+
+
+<section id="calculators"><div class="wrap">
+<h2>Everything you need to manage your grades</h2>
+<p class="lead">Six tools in one place, built around your university's rules rather than a single fixed scale.</p>
+<p style="margin-top:16px"><a class="btn btn-s btn-sm" href="features.html">See all features</a></p>
+<div class="grid g3" id="featgrid"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="final"><h2>Ready to see where you stand?</h2><p>Calculate your GPA in under a minute, then plan the semesters ahead.</p><a class="btn btn-p" href="gpa.html">Start Calculating</a></div>
+</div></section>
+</main>
+
+<footer id="signin"><div class="wrap">
+<div class="fg">
+<div><div class="logo" style="font-size:1.15rem;margin-bottom:8px;color:var(--text)">Gradexis</div><p>Your Academic Success, Our Priority.</p></div>
+<div><h4>Product</h4><ul><li><a href="gpa.html">Calculators</a></li><li><a href="features.html">How it works</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="resources.html">Grading systems</a></li><li><a href="about.html">FAQ</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="index.html#signin">Sign in</a></li></ul></div>
+</div>
+<p class="copy">© 2026 Gradexis. All rights reserved.</p>
+</div></footer>
+
+<script src="engine.js"></script>
+<script src="script.js"></script>
+<script src="nav.js"></script>
+
+</body>
+</html>

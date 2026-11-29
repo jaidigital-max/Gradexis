@@ -1,0 +1,18 @@
+const assert=require("assert"),E=require("../engine.js");
+const s5={A:5,B:4,C:3,D:2,E:1,F:0},s4={A:4,B:3,C:2,D:1,F:0};
+const c=(credits,grade,code="X")=>({code,title:"",credits:String(credits),grade});
+let n=0;const t=(name,fn)=>{fn();n++;console.log("ok -",name)};
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+" != "+b);
+t("5.0: 3A+2B+3C = 4.00",()=>{const r=E.calculate([c(3,"A"),c(2,"B"),c(3,"C")],s5);assert.ok(r.ok);close(r.gpa,4);assert.equal(r.totalCredits,8);assert.equal(r.totalQuality,32)});
+t("4.0: 4A+2F = 2.6667",()=>close(E.calculate([c(4,"A"),c(2,"F")],s4).gpa,16/6));
+t("single course",()=>close(E.calculate([c(3,"B")],s4).gpa,3));
+t("all F = 0",()=>close(E.calculate([c(3,"F"),c(2,"F")],s4).gpa,0));
+t("decimal credits",()=>close(E.calculate([c(1.5,"A"),c(2.5,"C")],s4).gpa,(6+5)/4));
+t("custom scale 4.5",()=>close(E.calculate([c(2,"A+")],{"A+":4.5}).gpa,4.5));
+t("credits weigh more",()=>close(E.calculate([c(6,"A"),c(1,"F")],s4).gpa,24/7));
+t("blank rows ignored",()=>{const r=E.calculate([c(3,"A"),{code:"",title:"",credits:"",grade:""}],s4);assert.ok(r.ok);assert.equal(r.rows.length,1)});
+t("no courses -> error",()=>assert.ok(!E.calculate([{code:"",title:"",credits:"",grade:""}],s4).ok));
+t("zero/negative/huge/NaN credits rejected",()=>["0","-2","31","abc",""].forEach(v=>{const r=E.calculate([{code:"A",title:"",credits:v,grade:"A"}],s4);assert.ok(!r.ok);assert.equal(r.errors[0].index,0)}));
+t("missing or unknown grade rejected",()=>{assert.ok(!E.calculate([c(3,"")],s4).ok);assert.ok(!E.calculate([c(3,"Z")],s4).ok);assert.ok(!E.calculate([c(3,"constructor")],s4).ok)});
+t("scale validation",()=>{assert.equal(E.validateScale([["A",4],["B",3]]).length,0);assert.ok(E.validateScale([["A",4],["a",3]]).length);assert.ok(E.validateScale([["",4]]).length);assert.ok(E.validateScale([["A",-1]]).length);assert.ok(E.validateScale([["A",""]]).length)});
+console.log(n+" tests passed");
